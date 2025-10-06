@@ -38,10 +38,10 @@ export default function CustomersPage() {
         description: "Cliente adicionado com sucesso.",
       });
     },
-    onError: () => {
+    onError: (error: Error) => {
       toast({
         title: "Erro!",
-        description: "Falha ao adicionar cliente.",
+        description: error.message || "Falha ao adicionar cliente.",
         variant: "destructive",
       });
     },
@@ -57,10 +57,10 @@ export default function CustomersPage() {
         description: "Cliente atualizado com sucesso.",
       });
     },
-    onError: () => {
+    onError: (error: Error) => {
       toast({
         title: "Erro!",
-        description: "Falha ao atualizar cliente.",
+        description: error.message || "Falha ao atualizar cliente.",
         variant: "destructive",
       });
     },
@@ -76,10 +76,10 @@ export default function CustomersPage() {
         description: "Cliente excluído com sucesso.",
       });
     },
-    onError: () => {
+    onError: (error: Error) => {
       toast({
         title: "Erro!",
-        description: "Falha ao excluir cliente.",
+        description: error.message || "Falha ao excluir cliente.",
         variant: "destructive",
       });
     },
