@@ -1,5 +1,6 @@
-import { type Customer, type InsertCustomer } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type Customer, type InsertCustomer, customers } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getCustomer(id: string): Promise<Customer | undefined>;
@@ -9,54 +10,34 @@ export interface IStorage {
   deleteCustomer(id: string): Promise<boolean>;
 }
 
-export class MemStorage implements IStorage {
-  private customers: Map<string, Customer>;
-
-  constructor() {
-    this.customers = new Map();
-  }
-
+export class DbStorage implements IStorage {
   async getCustomer(id: string): Promise<Customer | undefined> {
-    return this.customers.get(id);
+    const result = await db.select().from(customers).where(eq(customers.id, id));
+    return result[0];
   }
 
   async getAllCustomers(): Promise<Customer[]> {
-    return Array.from(this.customers.values());
+    return await db.select().from(customers);
   }
 
   async createCustomer(insertCustomer: InsertCustomer): Promise<Customer> {
-    const id = randomUUID();
-    const customer: Customer = { 
-      id,
-      name: insertCustomer.name,
-      email: insertCustomer.email ?? null,
-      phone: insertCustomer.phone ?? null,
-      address: insertCustomer.address ?? null,
-      observations: insertCustomer.observations ?? null,
-    };
-    this.customers.set(id, customer);
-    return customer;
+    const result = await db.insert(customers).values(insertCustomer).returning();
+    return result[0];
   }
 
   async updateCustomer(id: string, insertCustomer: InsertCustomer): Promise<Customer | undefined> {
-    const existing = this.customers.get(id);
-    if (!existing) return undefined;
-    
-    const updated: Customer = { 
-      id,
-      name: insertCustomer.name,
-      email: insertCustomer.email ?? null,
-      phone: insertCustomer.phone ?? null,
-      address: insertCustomer.address ?? null,
-      observations: insertCustomer.observations ?? null,
-    };
-    this.customers.set(id, updated);
-    return updated;
+    const result = await db
+      .update(customers)
+      .set(insertCustomer)
+      .where(eq(customers.id, id))
+      .returning();
+    return result[0];
   }
 
   async deleteCustomer(id: string): Promise<boolean> {
-    return this.customers.delete(id);
+    const result = await db.delete(customers).where(eq(customers.id, id)).returning();
+    return result.length > 0;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DbStorage();
