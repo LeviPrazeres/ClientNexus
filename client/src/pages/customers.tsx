@@ -7,37 +7,13 @@ import { DeleteConfirmDialog } from "@/components/DeleteConfirmDialog";
 import { EditCustomerDialog } from "@/components/EditCustomerDialog";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Users } from "lucide-react";
+import { Users, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function CustomersPage() {
   const { toast } = useToast();
-  const [customers, setCustomers] = useState<Customer[]>([
-    {
-      id: "1",
-      name: "João Silva",
-      email: "joao.silva@email.com",
-      phone: "(11) 98765-4321",
-      address: "São Paulo, SP",
-      observations: "Cliente desde 2023",
-    },
-    {
-      id: "2",
-      name: "Maria Santos",
-      email: "maria.santos@email.com",
-      phone: "(21) 99876-5432",
-      address: "Rio de Janeiro, RJ",
-      observations: null,
-    },
-    {
-      id: "3",
-      name: "Pedro Costa",
-      email: "pedro@email.com",
-      phone: "(31) 98765-1234",
-      address: "Belo Horizonte, MG",
-      observations: null,
-    },
-  ]);
   const [searchQuery, setSearchQuery] = useState("");
   const [deleteDialog, setDeleteDialog] = useState<{ open: boolean; customerId: string | null }>({
     open: false,
@@ -46,6 +22,67 @@ export default function CustomersPage() {
   const [editDialog, setEditDialog] = useState<{ open: boolean; customer: Customer | null }>({
     open: false,
     customer: null,
+  });
+
+  const { data: customers = [], isLoading } = useQuery<Customer[]>({
+    queryKey: ["/api/customers"],
+  });
+
+  const createMutation = useMutation({
+    mutationFn: (data: InsertCustomer) =>
+      apiRequest("POST", "/api/customers", data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/customers"] });
+      toast({
+        title: "Sucesso!",
+        description: "Cliente adicionado com sucesso.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Erro!",
+        description: "Falha ao adicionar cliente.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: InsertCustomer }) =>
+      apiRequest("PUT", `/api/customers/${id}`, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/customers"] });
+      toast({
+        title: "Sucesso!",
+        description: "Cliente atualizado com sucesso.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Erro!",
+        description: "Falha ao atualizar cliente.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) =>
+      apiRequest("DELETE", `/api/customers/${id}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/customers"] });
+      toast({
+        title: "Sucesso!",
+        description: "Cliente excluído com sucesso.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Erro!",
+        description: "Falha ao excluir cliente.",
+        variant: "destructive",
+      });
+    },
   });
 
   const filteredCustomers = useMemo(() => {
@@ -60,44 +97,19 @@ export default function CustomersPage() {
   }, [customers, searchQuery]);
 
   const handleAddCustomer = (data: InsertCustomer) => {
-    const newCustomer: Customer = {
-      id: Date.now().toString(),
-      name: data.name,
-      email: data.email ?? null,
-      phone: data.phone ?? null,
-      address: data.address ?? null,
-      observations: data.observations ?? null,
-    };
-    setCustomers([...customers, newCustomer]);
-    toast({
-      title: "Sucesso!",
-      description: "Cliente adicionado com sucesso.",
-    });
+    createMutation.mutate(data);
   };
 
   const handleEditCustomer = (data: InsertCustomer) => {
     if (!editDialog.customer) return;
-    
-    setCustomers(
-      customers.map((c) =>
-        c.id === editDialog.customer!.id ? { ...c, ...data } : c
-      )
-    );
-    toast({
-      title: "Sucesso!",
-      description: "Cliente atualizado com sucesso.",
-    });
+    updateMutation.mutate({ id: editDialog.customer.id, data });
+    setEditDialog({ open: false, customer: null });
   };
 
   const handleDeleteCustomer = () => {
     if (!deleteDialog.customerId) return;
-    
-    setCustomers(customers.filter((c) => c.id !== deleteDialog.customerId));
+    deleteMutation.mutate(deleteDialog.customerId);
     setDeleteDialog({ open: false, customerId: null });
-    toast({
-      title: "Sucesso!",
-      description: "Cliente excluído com sucesso.",
-    });
   };
 
   const customerToDelete = customers.find((c) => c.id === deleteDialog.customerId);
@@ -135,7 +147,10 @@ export default function CustomersPage() {
                 <CardTitle>Cadastrar Novo Cliente</CardTitle>
               </CardHeader>
               <CardContent>
-                <CustomerForm onSubmit={handleAddCustomer} />
+                <CustomerForm 
+                  onSubmit={handleAddCustomer}
+                  isLoading={createMutation.isPending}
+                />
               </CardContent>
             </Card>
           </TabsContent>
@@ -145,11 +160,20 @@ export default function CustomersPage() {
               <SearchBar value={searchQuery} onChange={setSearchQuery} />
             </div>
             
-            <CustomerTable
-              customers={filteredCustomers}
-              onEdit={(customer) => setEditDialog({ open: true, customer })}
-              onDelete={(id) => setDeleteDialog({ open: true, customerId: id })}
-            />
+            {isLoading ? (
+              <Card className="p-8">
+                <div className="flex items-center justify-center gap-2">
+                  <Loader2 className="w-5 h-5 animate-spin text-primary" />
+                  <p className="text-muted-foreground">Carregando clientes...</p>
+                </div>
+              </Card>
+            ) : (
+              <CustomerTable
+                customers={filteredCustomers}
+                onEdit={(customer) => setEditDialog({ open: true, customer })}
+                onDelete={(id) => setDeleteDialog({ open: true, customerId: id })}
+              />
+            )}
           </TabsContent>
         </Tabs>
       </div>
