@@ -6,9 +6,13 @@ import type { Customer } from "@shared/schema";
 const mockCustomer: Customer = {
   id: "1",
   name: "João Silva",
+  cpf: "123.456.789-00",
   email: "joao.silva@email.com",
   phone: "(11) 98765-4321",
-  address: "São Paulo, SP",
+  address: "Rua das Flores, 123",
+  city: "São Paulo",
+  state: "SP",
+  cep: "01234-567",
   observations: "Cliente VIP",
 };
 

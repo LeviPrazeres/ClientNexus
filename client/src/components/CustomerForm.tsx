@@ -25,9 +25,13 @@ export function CustomerForm({ onSubmit, initialData, isLoading = false }: Custo
     resolver: zodResolver(insertCustomerSchema),
     defaultValues: initialData || {
       name: "",
+      cpf: "",
       email: "",
       phone: "",
       address: "",
+      city: "",
+      state: "",
+      cep: "",
       observations: "",
     },
   });
@@ -55,15 +59,14 @@ export function CustomerForm({ onSubmit, initialData, isLoading = false }: Custo
 
         <FormField
           control={form.control}
-          name="email"
+          name="cpf"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>E-mail</FormLabel>
+              <FormLabel>CPF</FormLabel>
               <FormControl>
                 <Input
-                  type="email"
-                  placeholder="cliente@email.com"
-                  data-testid="input-email"
+                  placeholder="000.000.000-00"
+                  data-testid="input-cpf"
                   {...field}
                   value={field.value || ""}
                 />
@@ -73,24 +76,46 @@ export function CustomerForm({ onSubmit, initialData, isLoading = false }: Custo
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Telefone</FormLabel>
-              <FormControl>
-                <Input
-                  placeholder="(00) 00000-0000"
-                  data-testid="input-phone"
-                  {...field}
-                  value={field.value || ""}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>E-mail</FormLabel>
+                <FormControl>
+                  <Input
+                    type="email"
+                    placeholder="cliente@email.com"
+                    data-testid="input-email"
+                    {...field}
+                    value={field.value || ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="phone"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Telefone</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="(00) 00000-0000"
+                    data-testid="input-phone"
+                    {...field}
+                    value={field.value || ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <FormField
           control={form.control}
@@ -100,7 +125,7 @@ export function CustomerForm({ onSubmit, initialData, isLoading = false }: Custo
               <FormLabel>Endereço</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Rua, número, cidade, estado"
+                  placeholder="Rua e número"
                   data-testid="input-address"
                   {...field}
                   value={field.value || ""}
@@ -110,6 +135,66 @@ export function CustomerForm({ onSubmit, initialData, isLoading = false }: Custo
             </FormItem>
           )}
         />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <FormField
+            control={form.control}
+            name="city"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Cidade</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="Cidade"
+                    data-testid="input-city"
+                    {...field}
+                    value={field.value || ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="state"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Estado</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="UF"
+                    maxLength={2}
+                    data-testid="input-state"
+                    {...field}
+                    value={field.value || ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="cep"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>CEP</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="00000-000"
+                    data-testid="input-cep"
+                    {...field}
+                    value={field.value || ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <FormField
           control={form.control}

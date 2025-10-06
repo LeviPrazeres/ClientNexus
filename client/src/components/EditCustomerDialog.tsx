@@ -36,9 +36,13 @@ export function EditCustomerDialog({
         <CustomerForm
           initialData={{
             name: customer.name,
+            cpf: customer.cpf,
             email: customer.email,
             phone: customer.phone,
             address: customer.address,
+            city: customer.city,
+            state: customer.state,
+            cep: customer.cep,
             observations: customer.observations,
           }}
           onSubmit={handleSubmit}

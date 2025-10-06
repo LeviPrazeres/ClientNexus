@@ -37,7 +37,8 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
             <TableHeader>
               <TableRow>
                 <TableHead>Nome</TableHead>
-                <TableHead>E-mail</TableHead>
+                <TableHead>CPF</TableHead>
+                <TableHead>Cidade/Estado</TableHead>
                 <TableHead>Telefone</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
               </TableRow>
@@ -48,8 +49,13 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
                   <TableCell className="font-medium" data-testid={`text-name-${customer.id}`}>
                     {customer.name}
                   </TableCell>
-                  <TableCell data-testid={`text-email-${customer.id}`}>
-                    {customer.email || "-"}
+                  <TableCell data-testid={`text-cpf-${customer.id}`}>
+                    {customer.cpf || "-"}
+                  </TableCell>
+                  <TableCell data-testid={`text-location-${customer.id}`}>
+                    {customer.city && customer.state 
+                      ? `${customer.city}/${customer.state}` 
+                      : customer.city || customer.state || "-"}
                   </TableCell>
                   <TableCell data-testid={`text-phone-${customer.id}`}>
                     {customer.phone || "-"}
@@ -91,6 +97,12 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
                 <p className="text-sm text-muted-foreground">Nome</p>
                 <p className="font-medium" data-testid={`text-name-${customer.id}`}>{customer.name}</p>
               </div>
+              {customer.cpf && (
+                <div>
+                  <p className="text-sm text-muted-foreground">CPF</p>
+                  <p data-testid={`text-cpf-${customer.id}`}>{customer.cpf}</p>
+                </div>
+              )}
               {customer.email && (
                 <div>
                   <p className="text-sm text-muted-foreground">E-mail</p>
@@ -101,6 +113,22 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
                 <div>
                   <p className="text-sm text-muted-foreground">Telefone</p>
                   <p data-testid={`text-phone-${customer.id}`}>{customer.phone}</p>
+                </div>
+              )}
+              {(customer.city || customer.state) && (
+                <div>
+                  <p className="text-sm text-muted-foreground">Localização</p>
+                  <p data-testid={`text-location-${customer.id}`}>
+                    {customer.city && customer.state 
+                      ? `${customer.city}/${customer.state}` 
+                      : customer.city || customer.state}
+                  </p>
+                </div>
+              )}
+              {customer.cep && (
+                <div>
+                  <p className="text-sm text-muted-foreground">CEP</p>
+                  <p data-testid={`text-cep-${customer.id}`}>{customer.cep}</p>
                 </div>
               )}
               <div className="flex gap-2 pt-2">
