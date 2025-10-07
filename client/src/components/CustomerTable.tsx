@@ -45,19 +45,19 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
             </TableHeader>
             <TableBody>
               {customers.map((customer) => (
-                <TableRow key={customer.id} className="hover-elevate" data-testid={`row-customer-${customer.id}`}>
-                  <TableCell className="font-medium" data-testid={`text-name-${customer.id}`}>
+                <TableRow key={customer._id} className="hover-elevate hover-dark-text" data-testid={`row-customer-${customer._id}`}>
+                  <TableCell className="font-medium" data-testid={`text-name-${customer._id}`}>
                     {customer.name}
                   </TableCell>
-                  <TableCell data-testid={`text-cpf-${customer.id}`}>
+                  <TableCell data-testid={`text-cpf-${customer._id}`}>
                     {customer.cpf || "-"}
                   </TableCell>
-                  <TableCell data-testid={`text-location-${customer.id}`}>
+                  <TableCell data-testid={`text-location-${customer._id}`}>
                     {customer.city && customer.state 
                       ? `${customer.city}/${customer.state}` 
                       : customer.city || customer.state || "-"}
                   </TableCell>
-                  <TableCell data-testid={`text-phone-${customer.id}`}>
+                  <TableCell data-testid={`text-phone-${customer._id}`}>
                     {customer.phone || "-"}
                   </TableCell>
                   <TableCell className="text-right">
@@ -67,7 +67,7 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
                         variant="ghost"
                         className="bg-chart-4 text-white hover:bg-chart-4"
                         onClick={() => onEdit(customer)}
-                        data-testid={`button-edit-${customer.id}`}
+                        data-testid={`button-edit-${customer._id}`}
                       >
                         <Pencil className="w-4 h-4" />
                       </Button>
@@ -75,8 +75,8 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
                         size="icon"
                         variant="ghost"
                         className="bg-destructive text-destructive-foreground hover:bg-destructive"
-                        onClick={() => onDelete(customer.id)}
-                        data-testid={`button-delete-${customer.id}`}
+                        onClick={() => onDelete(customer._id)}
+                        data-testid={`button-delete-${customer._id}`}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>
@@ -91,34 +91,34 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
 
       <div className="md:hidden space-y-4">
         {customers.map((customer) => (
-          <Card key={customer.id} className="p-4" data-testid={`card-customer-${customer.id}`}>
+          <Card key={customer._id} className="p-4" data-testid={`card-customer-${customer._id}`}>
             <div className="space-y-3">
               <div>
                 <p className="text-sm text-muted-foreground">Nome</p>
-                <p className="font-medium" data-testid={`text-name-${customer.id}`}>{customer.name}</p>
+                <p className="font-medium" data-testid={`text-name-${customer._id}`}>{customer.name}</p>
               </div>
               {customer.cpf && (
                 <div>
                   <p className="text-sm text-muted-foreground">CPF</p>
-                  <p data-testid={`text-cpf-${customer.id}`}>{customer.cpf}</p>
+                  <p data-testid={`text-cpf-${customer._id}`}>{customer.cpf}</p>
                 </div>
               )}
               {customer.email && (
                 <div>
                   <p className="text-sm text-muted-foreground">E-mail</p>
-                  <p data-testid={`text-email-${customer.id}`}>{customer.email}</p>
+                  <p data-testid={`text-email-${customer._id}`}>{customer.email}</p>
                 </div>
               )}
               {customer.phone && (
                 <div>
                   <p className="text-sm text-muted-foreground">Telefone</p>
-                  <p data-testid={`text-phone-${customer.id}`}>{customer.phone}</p>
+                  <p data-testid={`text-phone-${customer._id}`}>{customer.phone}</p>
                 </div>
               )}
               {(customer.city || customer.state) && (
                 <div>
                   <p className="text-sm text-muted-foreground">Localização</p>
-                  <p data-testid={`text-location-${customer.id}`}>
+                  <p data-testid={`text-location-${customer._id}`}>
                     {customer.city && customer.state 
                       ? `${customer.city}/${customer.state}` 
                       : customer.city || customer.state}
@@ -128,7 +128,7 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
               {customer.cep && (
                 <div>
                   <p className="text-sm text-muted-foreground">CEP</p>
-                  <p data-testid={`text-cep-${customer.id}`}>{customer.cep}</p>
+                  <p data-testid={`text-cep-${customer._id}`}>{customer.cep}</p>
                 </div>
               )}
               <div className="flex gap-2 pt-2">
@@ -136,7 +136,7 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
                   size="sm"
                   className="flex-1 bg-chart-4 text-white hover:bg-chart-4"
                   onClick={() => onEdit(customer)}
-                  data-testid={`button-edit-${customer.id}`}
+                  data-testid={`button-edit-${customer._id}`}
                 >
                   <Pencil className="w-4 h-4 mr-2" />
                   Editar
@@ -145,8 +145,8 @@ export function CustomerTable({ customers, onEdit, onDelete }: CustomerTableProp
                   size="sm"
                   variant="destructive"
                   className="flex-1"
-                  onClick={() => onDelete(customer.id)}
-                  data-testid={`button-delete-${customer.id}`}
+                  onClick={() => onDelete(customer._id)}
+                  data-testid={`button-delete-${customer._id}`}
                 >
                   <Trash2 className="w-4 h-4 mr-2" />
                   Excluir

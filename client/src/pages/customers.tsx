@@ -5,8 +5,10 @@ import { CustomerTable } from "@/components/CustomerTable";
 import { SearchBar } from "@/components/SearchBar";
 import { DeleteConfirmDialog } from "@/components/DeleteConfirmDialog";
 import { EditCustomerDialog } from "@/components/EditCustomerDialog";
+import QuickStats from "@/components/QuickStats";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 import { Users, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -102,7 +104,7 @@ export default function CustomersPage() {
 
   const handleEditCustomer = (data: InsertCustomer) => {
     if (!editDialog.customer) return;
-    updateMutation.mutate({ id: editDialog.customer.id, data });
+    updateMutation.mutate({ id: editDialog.customer._id, data });
     setEditDialog({ open: false, customer: null });
   };
 
@@ -112,27 +114,44 @@ export default function CustomersPage() {
     setDeleteDialog({ open: false, customerId: null });
   };
 
-  const customerToDelete = customers.find((c) => c.id === deleteDialog.customerId);
+  const customerToDelete = customers.find((c) => c._id === deleteDialog.customerId);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/5 via-background to-chart-2/5">
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 rounded-lg bg-primary/10">
-              <Users className="w-6 h-6 text-primary" />
+      <div className="container mx-auto px-4 pt-20 pb-8 sm:py-8 max-w-7xl">
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-primary/10 glow-effect">
+                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-bold gradient-primary bg-clip-text text-transparent">
+                  Gerenciador de Clientes
+                </h1>
+                <p className="text-sm sm:text-base text-muted-foreground">
+                  Gerencie seus clientes de forma simples e organizada
+                </p>
+              </div>
             </div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-chart-2 bg-clip-text text-transparent">
-              Gerenciador de Clientes
-            </h1>
+            <div className="flex items-center gap-2 flex-wrap">
+              <Badge variant="secondary" className="gap-1 text-xs glow-effect">
+                <Users className="w-3 h-3" />
+                {customers.length} clientes
+              </Badge>
+              <Badge variant="outline" className="gap-1 text-xs glow-effect">
+                <Users className="w-3 h-3" />
+                {filteredCustomers.length} filtrados
+              </Badge>
+            </div>
           </div>
-          <p className="text-muted-foreground">
-            Gerencie seus clientes de forma simples e organizada
-          </p>
         </div>
 
+        {/* Quick Stats */}
+        <QuickStats customers={customers} />
+
         <Tabs defaultValue="register" className="space-y-6">
-          <TabsList className="grid w-full max-w-md grid-cols-2">
+          <TabsList className="grid w-full max-w-md grid-cols-2 glass-card">
             <TabsTrigger value="register" data-testid="tab-register">
               Cadastro
             </TabsTrigger>
@@ -142,9 +161,9 @@ export default function CustomersPage() {
           </TabsList>
 
           <TabsContent value="register">
-            <Card>
+            <Card className="glass-card border-primary/20 glow-effect">
               <CardHeader>
-                <CardTitle>Cadastrar Novo Cliente</CardTitle>
+                <CardTitle className="text-foreground">Cadastrar Novo Cliente</CardTitle>
               </CardHeader>
               <CardContent>
                 <CustomerForm 
@@ -160,13 +179,13 @@ export default function CustomersPage() {
               <SearchBar value={searchQuery} onChange={setSearchQuery} />
             </div>
             
-            {isLoading ? (
-              <Card className="p-8">
-                <div className="flex items-center justify-center gap-2">
-                  <Loader2 className="w-5 h-5 animate-spin text-primary" />
-                  <p className="text-muted-foreground">Carregando clientes...</p>
-                </div>
-              </Card>
+          {isLoading ? (
+            <Card className="p-8 glass-card border-primary/20 glow-effect">
+              <div className="flex items-center justify-center gap-2">
+                <Loader2 className="w-5 h-5 animate-spin text-primary" />
+                <p className="text-muted-foreground">Carregando clientes...</p>
+              </div>
+            </Card>
             ) : (
               <CustomerTable
                 customers={filteredCustomers}

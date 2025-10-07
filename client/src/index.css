@@ -2,92 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE */
+/* DARK MODE - TEMA NOTURNO ELEGANTE */
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
 
   /* Automatic computation of border around primary / danger buttons */
-  --opaque-button-border-intensity: -8; /* In terms of percentages */
+  --opaque-button-border-intensity: 9; /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
 
-  --background: 0 0% 98%;
+  /* Tema noturno com tons escuros e cinzas elegantes */
+  --background: 220 9% 8%; /* Fundo principal mais escuro */
 
-  --foreground: 220 9% 20%;
+  --foreground: 0 0% 95%; /* Texto principal claro */
 
-  --border: 220 13% 91%;
+  --border: 220 9% 18%; /* Bordas escuras */
 
-  --card: 0 0% 100%;
+  --card: 220 9% 12%; /* Cards escuros */
 
-  --card-foreground: 220 9% 20%;
+  --card-foreground: 0 0% 95%; /* Texto dos cards */
 
-  --card-border: 220 13% 93%;
+  --card-border: 220 9% 16%; /* Bordas dos cards */
 
-  --sidebar: 0 0% 96%;
+  --sidebar: 220 9% 10%; /* Sidebar escura */
 
-  --sidebar-foreground: 220 9% 20%;
+  --sidebar-foreground: 0 0% 95%; /* Texto da sidebar */
 
-  --sidebar-border: 220 13% 89%;
+  --sidebar-border: 220 9% 14%; /* Bordas da sidebar */
 
-  --sidebar-primary: 213 94% 68%;
+  --sidebar-primary: 213 94% 75%; /* Azul vibrante para destaque */
 
-  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-primary-foreground: 0 0% 100%; /* Texto do botão primário */
 
-  --sidebar-accent: 213 94% 95%;
+  --sidebar-accent: 213 20% 20%; /* Fundo do acento */
 
-  --sidebar-accent-foreground: 213 94% 30%;
+  --sidebar-accent-foreground: 213 94% 85%; /* Texto do acento */
 
-  --sidebar-ring: 213 94% 68%;
+  --sidebar-ring: 213 94% 75%; /* Ring do foco */
 
-  --popover: 0 0% 100%;
+  --popover: 220 9% 14%; /* Popover escuro */
 
-  --popover-foreground: 220 9% 20%;
+  --popover-foreground: 0 0% 95%; /* Texto do popover */
 
-  --popover-border: 220 13% 88%;
+  --popover-border: 220 9% 18%; /* Bordas do popover */
 
-  --primary: 213 94% 68%;
+  --primary: 213 94% 75%; /* Cor primária azul vibrante */
 
-  --primary-foreground: 0 0% 100%;
+  --primary-foreground: 0 0% 100%; /* Texto do primário */
 
-  --secondary: 220 13% 94%;
+  --secondary: 220 9% 20%; /* Secundário escuro */
 
-  --secondary-foreground: 220 9% 20%;
+  --secondary-foreground: 0 0% 95%; /* Texto do secundário */
 
-  --muted: 220 13% 96%;
+  --muted: 220 9% 16%; /* Muted escuro */
 
-  --muted-foreground: 220 9% 46%;
+  --muted-foreground: 220 9% 65%; /* Texto muted */
 
-  --accent: 213 20% 95%;
+  --accent: 213 20% 22%; /* Acento escuro */
 
-  --accent-foreground: 213 94% 30%;
+  --accent-foreground: 213 94% 85%; /* Texto do acento */
 
-  --destructive: 0 84% 60%;
+  --destructive: 0 84% 65%; /* Vermelho para ações destrutivas */
 
-  --destructive-foreground: 0 0% 100%;
+  --destructive-foreground: 0 0% 100%; /* Texto do destrutivo */
 
-  --input: 220 13% 85%;
-  --ring: 213 94% 68%;
-  --chart-1: 213 94% 68%;
-  --chart-2: 266 85% 72%;
-  --chart-3: 142 71% 45%;
-  --chart-4: 45 93% 58%;
-  --chart-5: 0 84% 60%;
+  --input: 220 9% 25%; /* Inputs escuros */
+  --ring: 213 94% 75%; /* Ring de foco */
+  
+  /* Cores dos gráficos - tons vibrantes para contraste no escuro */
+  --chart-1: 213 94% 75%; /* Azul */
+  --chart-2: 266 85% 80%; /* Roxo */
+  --chart-3: 142 71% 60%; /* Verde */
+  --chart-4: 45 93% 70%; /* Amarelo */
+  --chart-5: 0 84% 70%; /* Vermelho */
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Open Sans', sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
-  --shadow-2xs: 0px 1px 2px 0px hsl(220 9% 20% / 0.05);
-  --shadow-xs: 0px 1px 2px 0px hsl(220 9% 20% / 0.06);
-  --shadow-sm: 0px 2px 4px -1px hsl(220 9% 20% / 0.06), 0px 1px 2px -1px hsl(220 9% 20% / 0.10);
-  --shadow: 0px 4px 6px -1px hsl(220 9% 20% / 0.07), 0px 2px 4px -2px hsl(220 9% 20% / 0.10);
-  --shadow-md: 0px 6px 10px -3px hsl(220 9% 20% / 0.08), 0px 4px 6px -4px hsl(220 9% 20% / 0.10);
-  --shadow-lg: 0px 10px 15px -3px hsl(220 9% 20% / 0.10), 0px 4px 6px -4px hsl(220 9% 20% / 0.10);
-  --shadow-xl: 0px 20px 25px -5px hsl(220 9% 20% / 0.10), 0px 8px 10px -6px hsl(220 9% 20% / 0.10);
-  --shadow-2xl: 0px 25px 50px -12px hsl(220 9% 20% / 0.25);
+  
+  /* Sombras para tema noturno - mais intensas e dramáticas */
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.20);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.25);
+  --shadow-sm: 0px 2px 4px -1px hsl(0 0% 0% / 0.25), 0px 1px 2px -1px hsl(0 0% 0% / 0.30);
+  --shadow: 0px 4px 6px -1px hsl(0 0% 0% / 0.30), 0px 2px 4px -2px hsl(0 0% 0% / 0.35);
+  --shadow-md: 0px 6px 10px -3px hsl(0 0% 0% / 0.35), 0px 4px 6px -4px hsl(0 0% 0% / 0.40);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.40), 0px 4px 6px -4px hsl(0 0% 0% / 0.45);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.45), 0px 8px 10px -6px hsl(0 0% 0% / 0.50);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.60);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -122,88 +127,7 @@
   --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
 }
 
-.dark {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
-
-  --opaque-button-border-intensity: 9;  /* In terms of percentages */
-
-  /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
-
-  --background: 220 9% 12%;
-
-  --foreground: 0 0% 95%;
-
-  --border: 220 9% 22%;
-
-  --card: 220 9% 15%;
-
-  --card-foreground: 0 0% 95%;
-
-  --card-border: 220 9% 20%;
-
-  --sidebar: 220 9% 18%;
-
-  --sidebar-foreground: 0 0% 95%;
-
-  --sidebar-border: 220 9% 24%;
-
-  --sidebar-primary: 213 94% 68%;
-
-  --sidebar-primary-foreground: 0 0% 100%;
-
-  --sidebar-accent: 213 94% 22%;
-
-  --sidebar-accent-foreground: 213 94% 85%;
-
-  --sidebar-ring: 213 94% 68%;
-
-  --popover: 220 9% 16%;
-
-  --popover-foreground: 0 0% 95%;
-
-  --popover-border: 220 9% 23%;
-
-  --primary: 213 94% 68%;
-
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 220 9% 24%;
-
-  --secondary-foreground: 0 0% 95%;
-
-  --muted: 220 9% 20%;
-
-  --muted-foreground: 220 9% 65%;
-
-  --accent: 213 20% 22%;
-
-  --accent-foreground: 213 94% 85%;
-
-  --destructive: 0 84% 60%;
-
-  --destructive-foreground: 0 0% 100%;
-
-  --input: 220 9% 35%;
-  --ring: 213 94% 68%;
-  --chart-1: 213 94% 75%;
-  --chart-2: 266 85% 78%;
-  --chart-3: 142 71% 55%;
-  --chart-4: 45 93% 65%;
-  --chart-5: 0 84% 68%;
-
-  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.20);
-  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.25);
-  --shadow-sm: 0px 2px 4px -1px hsl(0 0% 0% / 0.25), 0px 1px 2px -1px hsl(0 0% 0% / 0.30);
-  --shadow: 0px 4px 6px -1px hsl(0 0% 0% / 0.30), 0px 2px 4px -2px hsl(0 0% 0% / 0.35);
-  --shadow-md: 0px 6px 10px -3px hsl(0 0% 0% / 0.35), 0px 4px 6px -4px hsl(0 0% 0% / 0.40);
-  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.40), 0px 4px 6px -4px hsl(0 0% 0% / 0.45);
-  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.45), 0px 8px 10px -6px hsl(0 0% 0% / 0.50);
-  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.60);
-
-}
+/* Sombras para tema noturno */
 
 @layer base {
   * {
@@ -212,6 +136,57 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    /* Gradiente sutil no fundo para dar profundidade */
+    background: linear-gradient(135deg, hsl(220 9% 8%) 0%, hsl(220 9% 6%) 100%);
+    min-height: 100vh;
+  }
+
+  /* Efeitos de glassmorphism para cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Efeito de brilho sutil nos elementos interativos */
+  .glow-effect {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .glow-effect:hover {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+  }
+
+  /* Gradientes modernos para botões e elementos especiais */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(213 94% 75%) 0%, hsl(266 85% 80%) 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, hsl(220 9% 20%) 0%, hsl(220 9% 16%) 100%);
+  }
+
+  /* Animações suaves */
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Hover com texto escuro para divs claras */
+  .hover-dark-text:hover {
+    color: hsl(220 9% 20%) !important;
+  }
+
+  .hover-dark-text:hover p {
+    color: hsl(220 9% 20%) !important;
+  }
+
+  .hover-dark-text:hover span {
+    color: hsl(220 9% 20%) !important;
+  }
+
+  .hover-dark-text:hover .text-muted-foreground {
+    color: hsl(220 9% 46%) !important;
   }
 }
 
