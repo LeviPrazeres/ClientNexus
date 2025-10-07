@@ -1,16 +1,25 @@
 # 🏢 ClientNexus - Sistema de Gerenciamento de Clientes
 
-![ClientNexus](https://img.shields.io/badge/ClientNexus-v2.0.0-blue)
-![React](https://img.shields.io/badge/React-18.3.1-61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.6.3-3178C6)
-![MongoDB](https://img.shields.io/badge/MongoDB-6.10.0-47A248)
-![Express](https://img.shields.io/badge/Express-4.21.2-000000)
-![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000)
+[![ClientNexus](https://img.shields.io/badge/ClientNexus-v2.0.0-blue)](https://clientnexus.vercel.app/)
+[![React](https://img.shields.io/badge/React-18.3.1-61DAFB)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6.3-3178C6)](https://www.typescriptlang.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-6.10.0-47A248)](https://www.mongodb.com/)
+[![Express](https://img.shields.io/badge/Express-4.21.2-000000)](https://expressjs.com/)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000)](https://vercel.com/)
+
+## 🚀 **[ACESSE A APLICAÇÃO EM PRODUÇÃO](https://clientnexus.vercel.app/)**
+
+> **✨ Sistema completo de gerenciamento de clientes com dashboard, relatórios avançados e tema noturno elegante.**
+> 
+> **🎯 Funcionalidades:** Dashboard em tempo real • Relatórios geográficos • Exportação CSV • Busca avançada • Interface responsiva • Tema noturno com glassmorphism
+
+---
 
 Um sistema moderno e responsivo para gerenciamento de clientes, construído com tecnologias de ponta e interface intuitiva. Inclui dashboard completo, relatórios avançados e tema noturno elegante.
 
 ## 📋 Índice
 
+- [🚀 Demo Online](#-demo-online)
 - [🎯 Visão Geral](#-visão-geral)
 - [✨ Funcionalidades](#-funcionalidades)
 - [🛠️ Tecnologias Utilizadas](#️-tecnologias-utilizadas)
@@ -24,6 +33,27 @@ Um sistema moderno e responsivo para gerenciamento de clientes, construído com 
 - [🐛 Solução de Problemas](#-solução-de-problemas)
 - [📝 Changelog](#-changelog)
 - [🤝 Contribuição](#-contribuição)
+
+## 🚀 Demo Online
+
+### **[🌐 Acesse a Aplicação em Produção](https://clientnexus.vercel.app/)**
+
+> **🎯 Teste todas as funcionalidades online sem instalação!**
+
+**✨ O que você pode fazer na demo:**
+- 📊 **Dashboard completo** com estatísticas em tempo real
+- 👥 **Gerenciar clientes** (cadastrar, editar, excluir)
+- 🗺️ **Relatórios geográficos** por estado e cidade
+- 🔍 **Busca avançada** com filtros múltiplos
+- 📥 **Exportar dados** em CSV com UTF-8
+- 📱 **Interface responsiva** para mobile e desktop
+- 🌙 **Tema noturno elegante** com glassmorphism
+
+**🔗 Links importantes:**
+- **Aplicação**: [https://clientnexus.vercel.app/](https://clientnexus.vercel.app/)
+- **Repositório**: [https://github.com/LeviPrazeres/ClientNexus](https://github.com/LeviPrazeres/ClientNexus)
+
+---
 
 ## 🎯 Visão Geral
 
@@ -127,8 +157,8 @@ O ClientNexus é uma aplicação full-stack que permite o gerenciamento completo
 
 ### 1. Clone o Repositório
 ```bash
-git clone https://github.com/seu-usuario/clientnexus.git
-cd clientnexus
+git clone https://github.com/LeviPrazeres/ClientNexus.git
+cd ClientNexus
 ```
 
 ### 2. Instale as Dependências
@@ -186,7 +216,7 @@ vercel env add NODE_ENV
 vercel --prod
 ```
 
-**Aplicação em produção**: https://clientnexus-mhooebina-levi-lima-oliveiras-projects.vercel.app
+**Aplicação em produção**: [https://clientnexus.vercel.app/](https://clientnexus.vercel.app/)
 
 ### Produção
 ```bash
